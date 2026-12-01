@@ -838,11 +838,113 @@ select {
   line-height: 1.7;
 }
 .about {
+  padding-bottom: 70px;
+}
+.about-intro {
   display: flex;
   gap: 28px;
   align-items: center;
-  padding-bottom: 70px;
   max-width: 950px;
+  margin-bottom: 40px;
+}
+.expertise-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 22px;
+}
+.expertise-heading h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+.expertise-heading > span {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.expertise-card {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(155deg, var(--panel2), var(--panel));
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.expertise-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 20px;
+  border: 1px solid color-mix(in srgb, var(--purple) 25%, var(--line));
+  border-radius: 9px;
+  color: var(--purple);
+  background: color-mix(in srgb, var(--purple) 7%, transparent);
+  font-family: monospace;
+  font-size: 1.2rem;
+}
+.expertise-card h4 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.25px;
+}
+.expertise-card p {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.75;
+  margin-bottom: 24px;
+  flex: 1;
+}
+.expertise-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.expertise-tags li {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  border-radius: 5px;
+  font-size: 0.75rem;
+  padding: 3px 8px;
+}
+@media (max-width: 1000px) {
+  .expertise-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .expertise-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .expertise-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .expertise-card {
+    padding: 22px;
+  }
+  .about-intro {
+    align-items: start;
+    gap: 18px;
+    margin-bottom: 30px;
+  }
 }
 .creator-mark {
   object-fit: cover;

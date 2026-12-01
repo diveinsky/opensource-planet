@@ -300,23 +300,118 @@
           <p id="sponsor-status" class="sponsor-note"></p>
         </aside>
       </section>
-      <section class="container section about" id="about">
-        <img
-          class="creator-mark"
-          src="assets/images/diveinsky-avatar.jpg"
-          width="90"
-          height="90"
-          alt=""
-        />
-        <div>
-          <p class="eyebrow">THE HUMAN BEHIND THE CODE</p>
-          <h2>Independent spirit. Open horizons.</h2>
-          <p>
-            diveinsky is an independent home for useful software and experiments
-            by <a id="creator">the creator</a>. The goal is simple: build in
-            public, share what works, and welcome people who want to make it
-            better.
-          </p>
+      <section
+        class="container section about"
+        id="about"
+        aria-labelledby="about-title"
+      >
+        <div class="about-intro">
+          <img
+            class="creator-mark"
+            src="assets/images/diveinsky-avatar.jpg"
+            width="90"
+            height="90"
+            alt=""
+          />
+          <div>
+            <p class="eyebrow">THE EXPERIENCE BEHIND THE CODE</p>
+            <h2 id="about-title">From the device to the cloud.</h2>
+            <p>
+              Systems engineering across embedded hardware, secure firmware,
+              networks, and cloud platforms. Practical experience building,
+              debugging, and validating complete products—shared through
+              <a id="creator">diveinsky</a>.
+            </p>
+          </div>
+        </div>
+        <div class="expertise-heading">
+          <h3>Areas of expertise</h3>
+          <span>Hardware-aware. Software-driven.</span>
+        </div>
+        <div class="expertise-grid">
+          <article class="expertise-card">
+            <span class="expertise-icon" aria-hidden="true">▣</span>
+            <h4>Embedded Linux &amp; firmware</h4>
+            <p>
+              OpenWrt board bring-up, BSP customization, low-level drivers, and
+              microcontroller integration. Built and debugged on real hardware.
+            </p>
+            <ul class="expertise-tags" aria-label="Technologies">
+              <li>OpenWrt</li>
+              <li>STM32</li>
+              <li>ESP32</li>
+            </ul>
+          </article>
+          <article class="expertise-card">
+            <span class="expertise-icon" aria-hidden="true">◇</span>
+            <h4>Secure boot &amp; firmware updates</h4>
+            <p>
+              Signed firmware delivery, secure boot, device identity, and
+              multi-tenant PKI. Update validation, recovery, and rollback
+              protection.
+            </p>
+            <ul class="expertise-tags" aria-label="Technologies">
+              <li>MCUboot</li>
+              <li>FOTA</li>
+              <li>AWS KMS</li>
+            </ul>
+          </article>
+          <article class="expertise-card">
+            <span class="expertise-icon" aria-hidden="true">◎</span>
+            <h4>Networks &amp; cellular gateways</h4>
+            <p>
+              Cellular router integration, captive portals, and VPN
+              connectivity. Packet-level troubleshooting across routing,
+              signaling, and field deployments.
+            </p>
+            <ul class="expertise-tags" aria-label="Technologies">
+              <li>TCP/IP</li>
+              <li>WireGuard</li>
+              <li>IPsec</li>
+            </ul>
+          </article>
+          <article class="expertise-card">
+            <span class="expertise-icon" aria-hidden="true">⌘</span>
+            <h4>Cloud &amp; backend architecture</h4>
+            <p>
+              Multi-tenant APIs, event-driven services, and device-to-cloud
+              platforms. Infrastructure, tenant isolation, CI/CD, and release
+              validation.
+            </p>
+            <ul class="expertise-tags" aria-label="Technologies">
+              <li>AWS</li>
+              <li>Python / FastAPI</li>
+              <li>Go</li>
+            </ul>
+          </article>
+          <article class="expertise-card">
+            <span class="expertise-icon" aria-hidden="true">⌁</span>
+            <h4>Industrial IoT &amp; telemetry</h4>
+            <p>
+              Device onboarding, fleet management, and telemetry pipelines.
+              Smart-meter integration, energy monitoring, and industrial
+              communication.
+            </p>
+            <ul class="expertise-tags" aria-label="Technologies">
+              <li>MQTT</li>
+              <li>Modbus</li>
+              <li>DLMS/COSEM</li>
+            </ul>
+          </article>
+          <article class="expertise-card">
+            <span class="expertise-icon" aria-hidden="true">&lt;/&gt;</span>
+            <h4>Full-stack &amp; AI-assisted engineering</h4>
+            <p>
+              Web interfaces, backend integration, and voice AI prototypes.
+              AI-assisted implementation backed by human review and software and
+              hardware tests.
+            </p>
+            <ul class="expertise-tags" aria-label="Technologies">
+              <li>React</li>
+              <li>Svelte</li>
+              <li>Voice AI</li>
+            </ul>
+          </article>
         </div>
       </section>
     </main>
