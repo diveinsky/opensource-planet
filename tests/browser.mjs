@@ -62,18 +62,12 @@ try {
     "configured sponsorship link is active",
   );
   verify(
-    (await page.locator("#sponsor-embeds iframe").count()) === 2,
-    "official sponsor card and button rendered",
+    await page.locator(".support-action").isVisible(),
+    "custom sponsor card is visible",
   );
   verify(
-    (await page.locator(".sponsor-card").getAttribute("src")) ===
-      "https://github.com/sponsors/diveinsky/card",
-    "official card URL",
-  );
-  verify(
-    (await page.locator(".sponsor-button").getAttribute("src")) ===
-      "https://github.com/sponsors/diveinsky/button",
-    "official button URL",
+    (await page.locator("#support iframe").count()) === 0,
+    "sponsorship uses no third-party embeds",
   );
   await page
     .locator("#project-grid .project-card")
@@ -353,7 +347,7 @@ try {
       "empty or non-GitHub sponsor URL stays inactive",
     );
     verify(
-      (await page.locator("#sponsor-embeds iframe").count()) === 0,
+      (await page.locator("#support iframe").count()) === 0,
       "invalid sponsor configuration loads no frames",
     );
   }
@@ -368,7 +362,7 @@ try {
     "support section can be disabled",
   );
   verify(
-    (await page.locator("#sponsor-embeds iframe").count()) === 0,
+    (await page.locator("#support iframe").count()) === 0,
     "disabled support loads no third-party frames",
   );
   console.log(

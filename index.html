@@ -9,7 +9,7 @@
     />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https:; connect-src 'self'; frame-src https://github.com; object-src 'none'; base-uri 'self'; form-action 'none'"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"
     />
     <meta name="theme-color" content="#0b0e13" />
     <meta name="color-scheme" content="dark light" />
@@ -241,24 +241,55 @@
         id="support"
         aria-labelledby="support-title"
       >
-        <span class="support-heart" aria-hidden="true">♡</span>
-        <div>
-          <p class="eyebrow">KEEP INDEPENDENT SOFTWARE GOING</p>
-          <h2 id="support-title">Free software. People-powered.</h2>
+        <div class="support-copy">
+          <p class="eyebrow">SUPPORT THE WORK</p>
+          <h2 id="support-title">Free software.<br />Powered by people.</h2>
           <p>
-            Help make room for maintenance, new ideas, and the next release. All
-            software here is free; payment is never required.
+            Help make space for thoughtful tools, ongoing maintenance, and the
+            next release. A little support goes a long way.
           </p>
-          <p class="muted">
-            AI tools marked BYOK use your own provider key and account. Provider
-            usage may cost money. This website never asks for API credentials.
+          <p class="support-promise">
+            <span aria-hidden="true">✓</span> Always free to use. Sponsorship is
+            optional.
+          </p>
+          <p class="muted support-byok">
+            AI tools marked BYOK use your own provider account. Usage may cost
+            money; this website never asks for API keys.
           </p>
         </div>
-        <div class="support-action">
-          <div id="sponsor-embeds" hidden></div>
-          <a id="sponsor" class="button">Sponsor on GitHub</a>
-          <p id="sponsor-status" class="muted"></p>
-        </div>
+        <aside class="support-action" aria-label="Sponsor diveinsky">
+          <div class="sponsor-card-top">
+            <span class="sponsor-provider"
+              ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 .17 1.63.8 3.3.55.1-.73.39-1.23.71-1.51-2.5-.29-5.13-1.25-5.13-5.57 0-1.23.44-2.24 1.16-3.03-.12-.29-.5-1.44.11-2.99 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.63 0c2.15-1.46 3.1-1.16 3.1-1.16.61 1.55.23 2.7.11 2.99.72.79 1.16 1.8 1.16 3.03 0 4.33-2.64 5.28-5.15 5.56.4.35.76 1.04.76 2.1v3.47c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"
+                />
+              </svg>
+              GitHub Sponsors</span
+            >
+            <span class="sponsor-emblem" aria-hidden="true">♡</span>
+          </div>
+          <div class="sponsor-identity">
+            <img src="assets/icons/brand.svg" width="48" height="48" alt="" />
+            <div>
+              <span class="sponsor-name">diveinsky</span
+              ><span class="sponsor-role"
+                >Independent builder · Open source</span
+              >
+            </div>
+          </div>
+          <h3>Back the next build.</h3>
+          <p class="sponsor-description">
+            Support the time and care behind the tools you use. Help keep
+            independent software moving forward.
+          </p>
+          <div class="sponsor-benefits">
+            <span>Maintenance</span><span>New ideas</span
+            ><span>Better tools</span>
+          </div>
+          <a id="sponsor" class="button sponsor-cta">♡ Sponsor diveinsky</a>
+          <p id="sponsor-status" class="sponsor-note"></p>
+        </aside>
       </section>
       <section class="container section about" id="about">
         <div class="creator-mark" aria-hidden="true">&lt;/&gt;</div>

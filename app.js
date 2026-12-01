@@ -164,34 +164,14 @@ function setupIdentity() {
     /^\/sponsors\/[a-z\d-]+\/?$/i.test(new URL(CONFIG.sponsorsUrl).pathname);
   if (sponsor) {
     const direct = link(
-      "Open sponsorship page",
+      "♡ Sponsor diveinsky",
       CONFIG.sponsorsUrl,
-      "text-link",
+      "button sponsor-cta",
     );
     direct.id = "sponsor";
     $("sponsor").replaceWith(direct);
-    if (CONFIG.enableSupportSection) {
-      const base = new URL(CONFIG.sponsorsUrl);
-      base.search = "";
-      base.hash = "";
-      const embeds = $("sponsor-embeds");
-      for (const [type, width, height] of [
-        ["card", 600, 225],
-        ["button", 114, 32],
-      ]) {
-        const frame = make("iframe", `sponsor-${type}`);
-        frame.src = `${base.origin}${base.pathname.replace(/\/$/, "")}/${type}`;
-        frame.title = `Sponsor ${base.pathname.split("/")[2]}${type === "card" ? " — GitHub Sponsors card" : " — GitHub Sponsors button"}`;
-        frame.width = width;
-        frame.height = height;
-        frame.loading = "lazy";
-        frame.referrerPolicy = "strict-origin-when-cross-origin";
-        embeds.append(frame);
-      }
-      embeds.hidden = false;
-      $("sponsor-status").textContent =
-        "Sponsorship and billing are handled by GitHub.";
-    }
+    $("sponsor-status").textContent =
+      "Sponsorship and billing are handled by GitHub.";
   } else {
     $("sponsor").setAttribute("aria-disabled", "true");
     $("sponsor-status").textContent =

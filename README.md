@@ -35,17 +35,17 @@ The public brand is **diveinsky**. The existing `opensource-planet` repository p
 
 Edit `CONFIG` at the top of `app.js`:
 
-| Setting                      | Default / purpose                                                         |
-| ---------------------------- | ------------------------------------------------------------------------- |
-| `brandName`, `tagline`       | diveinsky and its mission                                                 |
-| `githubUser`                 | `diveinsky`, inferred from this repository's remote                       |
-| `githubRepo`                 | `diveinsky/opensource-planet`; used for source and submission links       |
-| `sponsorsUrl`                | `https://github.com/sponsors/diveinsky`; enables the official card/button |
-| `publicEmail`                | Empty; optional publicly visible address                                  |
-| `enableCommunitySubmissions` | `true`; hide submission buttons with `false`                              |
-| `enableSupportSection`       | `true`; hide the section with `false`                                     |
+| Setting                      | Default / purpose                                                        |
+| ---------------------------- | ------------------------------------------------------------------------ |
+| `brandName`, `tagline`       | diveinsky and its mission                                                |
+| `githubUser`                 | `diveinsky`, inferred from this repository's remote                      |
+| `githubRepo`                 | `diveinsky/opensource-planet`; used for source and submission links      |
+| `sponsorsUrl`                | `https://github.com/sponsors/diveinsky`; enables the custom sponsor card |
+| `publicEmail`                | Empty; optional publicly visible address                                 |
+| `enableCommunitySubmissions` | `true`; hide submission buttons with `false`                             |
+| `enableSupportSection`       | `true`; hide the section with `false`                                    |
 
-Verify the inferred GitHub identity before publishing. No other configuration is required. GitHub Sponsors is enabled for `diveinsky`, with the official lazy-loaded card/button and a direct link fallback. Clear `sponsorsUrl` to disable the embeds/link, or set `enableSupportSection: false` to hide the section and avoid loading the frames. Sponsorship and billing happen on GitHub; this site collects no payment data or API keys. The embedded GitHub frames make third-party requests and are subject to GitHub’s privacy/cookie policies. CSP permits frames only from `https://github.com`. Software remains free. BYOK means provider credentials belong inside the individual application and provider usage may incur charges.
+Verify the inferred GitHub identity before publishing. No other configuration is required. GitHub Sponsors is enabled for `diveinsky`, with a custom card matching the site and one direct GitHub Sponsors button. Clear `sponsorsUrl` to disable the button, or set `enableSupportSection: false` to hide the section. Sponsorship and billing happen on GitHub; this site collects no payment data or API keys. No sponsor iframes or third-party assets are loaded. CSP blocks frames; the button opens the official GitHub sponsorship page. Software remains free. BYOK means provider credentials belong inside the individual application and provider usage may incur charges.
 
 ## Manual GitHub sync (recommended for your own projects)
 
