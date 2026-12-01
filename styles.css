@@ -946,6 +946,53 @@ select {
     margin-bottom: 30px;
   }
 }
+.knowledge-panel {
+  margin-top: 36px;
+}
+.knowledge-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+}
+.knowledge-grid > div {
+  padding-left: 18px;
+  border-left: 2px solid var(--line);
+}
+.knowledge-grid dt {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+.knowledge-grid dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.75;
+}
+.knowledge-level {
+  display: block;
+  color: var(--ink);
+  font-size: 0.75rem;
+  margin-bottom: 8px;
+}
+.knowledge-grid .knowledge-next {
+  border-left-color: var(--purple);
+}
+.knowledge-next .knowledge-level {
+  color: var(--purple);
+}
+@media (max-width: 1000px) {
+  .knowledge-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .knowledge-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
 .creator-mark {
   object-fit: cover;
   width: 90px;
