@@ -108,6 +108,11 @@ select:focus-visible {
   font-weight: 750;
   letter-spacing: -0.6px;
 }
+.brand img {
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
 .header nav {
   display: flex;
   gap: 30px;
@@ -766,7 +771,8 @@ select {
 }
 .sponsor-identity img {
   flex: none;
-  border-radius: 13px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 .sponsor-identity > div {
   display: grid;
@@ -839,6 +845,7 @@ select {
   max-width: 950px;
 }
 .creator-mark {
+  object-fit: cover;
   width: 90px;
   height: 90px;
   flex: none;

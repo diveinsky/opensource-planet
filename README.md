@@ -29,7 +29,7 @@ Open `http://localhost:8000/`. Do not double-click `index.html`: fetching JSON r
 - `.nojekyll`: serves files without Jekyll processing. No client-side router or rewrite rules needed.
 - `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `LICENSE`: contribution and community terms. The website remains MIT; listed projects retain their own licenses.
 
-The public brand is **diveinsky**. The existing `opensource-planet` repository path, sync topic, and optional `.opensource-planet.json` filename remain compatibility identifiers; they do not appear as the website brand.
+The public brand is **diveinsky**. The logo and favicon use a local copy of the GitHub profile avatar in `assets/images/diveinsky-avatar.jpg`. The existing `opensource-planet` repository path, sync topic, and optional `.opensource-planet.json` filename remain compatibility identifiers; they do not appear as the website brand.
 
 ## Configure identity and optional links
 
