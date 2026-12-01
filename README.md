@@ -1,4 +1,4 @@
-# OpenSource Planet v3
+# diveinsky
 
 **Building free software. For everyone. Everywhere.**
 
@@ -29,13 +29,15 @@ Open `http://localhost:8000/`. Do not double-click `index.html`: fetching JSON r
 - `.nojekyll`: serves files without Jekyll processing. No client-side router or rewrite rules needed.
 - `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `LICENSE`: contribution and community terms. The website remains MIT; listed projects retain their own licenses.
 
+The public brand is **diveinsky**. The existing `opensource-planet` repository path, sync topic, and optional `.opensource-planet.json` filename remain compatibility identifiers; they do not appear as the website brand.
+
 ## Configure identity and optional links
 
 Edit `CONFIG` at the top of `app.js`:
 
 | Setting                      | Default / purpose                                                   |
 | ---------------------------- | ------------------------------------------------------------------- |
-| `brandName`, `tagline`       | OpenSource Planet and its mission                                   |
+| `brandName`, `tagline`       | diveinsky and its mission                                   |
 | `githubUser`                 | `diveinsky`, inferred from this repository's remote                 |
 | `githubRepo`                 | `diveinsky/opensource-planet`; used for source and submission links |
 | `sponsorsUrl`                | Empty; set your active `https://github.com/sponsors/USERNAME` page  |

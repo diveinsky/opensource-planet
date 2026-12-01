@@ -1,4 +1,4 @@
-# Contributing to OpenSource Planet
+# Contributing to diveinsky
 
 Thank you for helping make free software easier to discover. Follow our [Code of Conduct](CODE_OF_CONDUCT.md). The catalog is curated manually, with changes reviewed before publication.
 

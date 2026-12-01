@@ -1,6 +1,6 @@
 # Community Code of Conduct
 
-OpenSource Planet welcomes people of every background and experience level. Treat people with respect, assume good intent where reasonable, and keep criticism specific to work and ideas. Give credit, welcome questions, and accept constructive feedback.
+diveinsky welcomes people of every background and experience level. Treat people with respect, assume good intent where reasonable, and keep criticism specific to work and ideas. Give credit, welcome questions, and accept constructive feedback.
 
 Harassment, threats, discrimination, sexual harassment, doxxing, impersonation, spam, and publishing private information are not welcome. These expectations apply to issues, pull requests, reviews and other project spaces.
 

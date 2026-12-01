@@ -1,7 +1,7 @@
 "use strict";
 /* All configuration is public. Never add secrets here. */
 const CONFIG = {
-  brandName: "OpenSource Planet",
+  brandName: "diveinsky",
   tagline: "Building free software. For everyone. Everywhere.",
   githubUser: "diveinsky",
   githubRepo: "diveinsky/opensource-planet",
@@ -293,7 +293,7 @@ function renderCatalog() {
     `${shown.length} ${shown.length === 1 ? "project" : "projects"}`;
   $("catalog-message").hidden = shown.length > 0;
   $("message-title").textContent = projects.length
-    ? "Nothing in this orbit. Yet."
+    ? "No matching projects. Yet."
     : "The collection is just getting started.";
   $("message-text").textContent = projects.length
     ? "Try a different keyword, category, or platform."
