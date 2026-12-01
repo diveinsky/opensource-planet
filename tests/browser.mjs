@@ -57,8 +57,23 @@ try {
     "submission links",
   );
   verify(
-    (await page.locator("#sponsor").getAttribute("href")) === null,
-    "unconfigured sponsorship is inactive",
+    (await page.locator("#sponsor").getAttribute("href")) ===
+      "https://github.com/sponsors/diveinsky",
+    "configured sponsorship link is active",
+  );
+  verify(
+    (await page.locator("#sponsor-embeds iframe").count()) === 2,
+    "official sponsor card and button rendered",
+  );
+  verify(
+    (await page.locator(".sponsor-card").getAttribute("src")) ===
+      "https://github.com/sponsors/diveinsky/card",
+    "official card URL",
+  );
+  verify(
+    (await page.locator(".sponsor-button").getAttribute("src")) ===
+      "https://github.com/sponsors/diveinsky/button",
+    "official button URL",
   );
   await page
     .locator("#project-grid .project-card")
@@ -315,6 +330,46 @@ try {
   verify(
     await page.locator("#retry").isVisible(),
     "HTTP load failure recovery control",
+  );
+  status = 200;
+  responseBody = JSON.stringify(catalog);
+  const originalApp = await readFile(
+    new URL("../app.js", import.meta.url),
+    "utf8",
+  );
+  let testApp = originalApp;
+  await page.route("**/app.js", (route) =>
+    route.fulfill({ contentType: "application/javascript", body: testApp }),
+  );
+  for (const url of ["", "https://untrusted.invalid/sponsors/diveinsky"]) {
+    testApp = originalApp.replace(
+      'sponsorsUrl: "https://github.com/sponsors/diveinsky"',
+      `sponsorsUrl: ${JSON.stringify(url)}`,
+    );
+    await page.reload();
+    await page.waitForSelector("#project-grid .project-card");
+    verify(
+      (await page.locator("#sponsor").getAttribute("href")) === null,
+      "empty or non-GitHub sponsor URL stays inactive",
+    );
+    verify(
+      (await page.locator("#sponsor-embeds iframe").count()) === 0,
+      "invalid sponsor configuration loads no frames",
+    );
+  }
+  testApp = originalApp.replace(
+    "enableSupportSection: true",
+    "enableSupportSection: false",
+  );
+  await page.reload();
+  await page.waitForSelector("#project-grid .project-card");
+  verify(
+    !(await page.locator("#support").isVisible()),
+    "support section can be disabled",
+  );
+  verify(
+    (await page.locator("#sponsor-embeds iframe").count()) === 0,
+    "disabled support loads no third-party frames",
   );
   console.log(
     `Passed ${checks} browser assertions; desktop, light-mode, and mobile screenshots saved in artifacts/.`,

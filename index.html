@@ -9,7 +9,7 @@
     />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https:; connect-src 'self'; frame-src https://github.com; object-src 'none'; base-uri 'self'; form-action 'none'"
     />
     <meta name="theme-color" content="#0b0e13" />
     <meta name="color-scheme" content="dark light" />
@@ -255,6 +255,7 @@
           </p>
         </div>
         <div class="support-action">
+          <div id="sponsor-embeds" hidden></div>
           <a id="sponsor" class="button">Sponsor on GitHub</a>
           <p id="sponsor-status" class="muted"></p>
         </div>
@@ -265,10 +266,10 @@
           <p class="eyebrow">THE HUMAN BEHIND THE CODE</p>
           <h2>Independent spirit. Open horizons.</h2>
           <p>
-            diveinsky is an independent home for useful software and
-            experiments by <a id="creator">the creator</a>. The goal is simple:
-            build in public, share what works, and welcome people who want to
-            make it better.
+            diveinsky is an independent home for useful software and experiments
+            by <a id="creator">the creator</a>. The goal is simple: build in
+            public, share what works, and welcome people who want to make it
+            better.
           </p>
         </div>
       </section>
@@ -290,12 +291,8 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span
-          >© <span id="year"></span> diveinsky. Built for
-          everyone.</span
-        ><span
-          >Each project retains its own license. No analytics. No cookies.</span
-        >
+        <span>© <span id="year"></span> diveinsky. Built for everyone.</span
+        ><span>Each project retains its own license. No analytics.</span>
       </div>
     </footer>
     <dialog id="project-dialog" aria-labelledby="dialog-title">

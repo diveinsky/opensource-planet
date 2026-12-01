@@ -35,17 +35,17 @@ The public brand is **diveinsky**. The existing `opensource-planet` repository p
 
 Edit `CONFIG` at the top of `app.js`:
 
-| Setting                      | Default / purpose                                                   |
-| ---------------------------- | ------------------------------------------------------------------- |
-| `brandName`, `tagline`       | diveinsky and its mission                                   |
-| `githubUser`                 | `diveinsky`, inferred from this repository's remote                 |
-| `githubRepo`                 | `diveinsky/opensource-planet`; used for source and submission links |
-| `sponsorsUrl`                | Empty; set your active `https://github.com/sponsors/USERNAME` page  |
-| `publicEmail`                | Empty; optional publicly visible address                            |
-| `enableCommunitySubmissions` | `true`; hide submission buttons with `false`                        |
-| `enableSupportSection`       | `true`; hide the section with `false`                               |
+| Setting                      | Default / purpose                                                         |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| `brandName`, `tagline`       | diveinsky and its mission                                                 |
+| `githubUser`                 | `diveinsky`, inferred from this repository's remote                       |
+| `githubRepo`                 | `diveinsky/opensource-planet`; used for source and submission links       |
+| `sponsorsUrl`                | `https://github.com/sponsors/diveinsky`; enables the official card/button |
+| `publicEmail`                | Empty; optional publicly visible address                                  |
+| `enableCommunitySubmissions` | `true`; hide submission buttons with `false`                              |
+| `enableSupportSection`       | `true`; hide the section with `false`                                     |
 
-Verify the inferred GitHub identity before publishing. No other configuration is required. Sponsorship remains unavailable until explicitly configured; no payment data or API keys are collected. Complete GitHub Sponsors onboarding separately, then optionally add `.github/FUNDING.yml` with your approved handle. Software remains free. BYOK means provider credentials belong inside the individual application and provider usage may incur charges.
+Verify the inferred GitHub identity before publishing. No other configuration is required. GitHub Sponsors is enabled for `diveinsky`, with the official lazy-loaded card/button and a direct link fallback. Clear `sponsorsUrl` to disable the embeds/link, or set `enableSupportSection: false` to hide the section and avoid loading the frames. Sponsorship and billing happen on GitHub; this site collects no payment data or API keys. The embedded GitHub frames make third-party requests and are subject to GitHub’s privacy/cookie policies. CSP permits frames only from `https://github.com`. Software remains free. BYOK means provider credentials belong inside the individual application and provider usage may incur charges.
 
 ## Manual GitHub sync (recommended for your own projects)
 
