@@ -92,6 +92,43 @@
       "downloads": [],
       "icon": ">_",
       "preview": "assets/images/terminal-concept.svg"
+    },
+    {
+      "id": "open-video-scene-player",
+      "slug": "open-video-scene-player",
+      "name": "Video Scene Player",
+      "description": "Present any video scene by scene, like slides. One offline HTML file: detects scene cuts, skips with arrow keys or a clicker, can pause after each scene, and saves scene lists beside your videos.",
+      "category": "Web",
+      "tags": ["HTML", "web", "presentation", "video-player", "offline"],
+      "platforms": ["Windows", "Linux", "macOS", "Web", "Source"],
+      "license": "MIT",
+      "status": "released",
+      "featured": false,
+      "byok": false,
+      "version": "1.0.0",
+      "repository": "https://github.com/diveinsky/open_video_scene_player",
+      "documentation": "https://github.com/diveinsky/open_video_scene_player#readme",
+      "demo": "https://diveinsky.github.io/open_video_scene_player/",
+      "releaseNotes": "https://github.com/diveinsky/open_video_scene_player/releases/tag/v1.0.0",
+      "screenshots": [],
+      "downloads": [
+        {
+          "platform": "Web",
+          "architecture": "universal",
+          "type": "ZIP",
+          "label": "video-scene-player.zip",
+          "url": "https://github.com/diveinsky/open_video_scene_player/releases/download/v1.0.0/video-scene-player.zip"
+        },
+        {
+          "platform": "Source",
+          "architecture": "source",
+          "type": "Source",
+          "label": "Source archive (ZIP)",
+          "url": "https://api.github.com/repos/diveinsky/open_video_scene_player/zipball/v1.0.0"
+        }
+      ],
+      "updatedAt": "2026-12-03",
+      "releasedAt": "2026-12-03"
     }
   ]
 }
