@@ -120,6 +120,7 @@ Most repositories need no extra file. If desired, add `.opensource-planet.json` 
   "featured": true,
   "byok": false,
   "documentation": "https://your-actual-docs-host/path",
+  "logo": "https://your-actual-image-host/logo.svg",
   "screenshots": ["https://your-actual-image-host/screenshot.png"],
   "assetPlatforms": {
     "exact-uploaded-asset.zip": { "platform": "Windows", "architecture": "x64" }
@@ -127,7 +128,7 @@ Most repositories need no extra file. If desired, add `.opensource-planet.json` 
 }
 ```
 
-Use real HTTPS URLs and actual uploaded asset names. Supported optional fields are name, description, category, platforms, featured, byok, documentation, screenshots and assetPlatforms. This file can customize display details but cannot replace GitHub-provided repository/download URLs, public/topic eligibility, or license requirements. No README parsing, remote scripts, or project binaries are executed. Screenshots require HTTPS URLs, not paths relative to the catalog repository.
+Use real HTTPS URLs and actual uploaded asset names. Supported optional fields are name, description, category, platforms, featured, byok, documentation, logo, screenshots and assetPlatforms. This file can customize display details but cannot replace GitHub-provided repository/download URLs, public/topic eligibility, or license requirements. No README parsing, remote scripts, or project binaries are executed. Logos and screenshots require HTTPS URLs in repository metadata, not paths relative to the catalog repository. The logo replaces the text icon in cards and project details. If there is no screenshot or concept preview, the card displays a centered logo preview; screenshots take precedence. A failed logo falls back to the text icon.
 
 ## Add or update a project
 
@@ -156,6 +157,7 @@ Copy an existing record in `projects.json`, assign unique lowercase hyphenated `
 | `repository`                            | Actual HTTPS GitHub owner/repository URL; required for released projects                 |
 | `documentation`, `demo`, `releaseNotes` | Optional HTTPS URLs; empty or omitted disables the corresponding link                    |
 | `updatedAt`, `releasedAt`               | Optional real `YYYY-MM-DD` dates; `releasedAt` required for released projects            |
+| `logo`                                  | Optional local `assets/images/...` path or HTTPS image URL.                              |
 | `screenshots`                           | Array of `assets/images/...` paths or HTTPS image URLs; use actual screenshots           |
 | `preview`                               | Optional concept illustration; labeled explicitly as a concept                           |
 | `downloads`                             | Required array; empty if no assets. Downloads only allowed for `released` records.       |

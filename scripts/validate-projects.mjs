@@ -63,7 +63,7 @@ async function main() {
     return;
   }
   for (const p of data.projects)
-    for (const path of [p.preview, ...p.screenshots].filter((v) =>
+    for (const path of [p.preview, p.logo, ...p.screenshots].filter((v) =>
       v?.startsWith("assets/"),
     )) {
       try {
@@ -89,6 +89,9 @@ async function main() {
         p.demo,
         p.releaseNotes,
         ...p.downloads.map((d) => d.url),
+        ...[p.logo, ...p.screenshots].filter((value) =>
+          value?.startsWith("https://"),
+        ),
       ].filter(Boolean),
     ),
   );

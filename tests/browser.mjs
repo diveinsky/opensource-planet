@@ -228,6 +228,7 @@ try {
     releasedAt: "2026-01-01",
     repository: "https://github.com/test-maintainer/test-fixture",
     preview: undefined,
+    logo: "assets/images/video-scene-player-logo.svg",
     downloads: [
       {
         platform: "Windows",
@@ -257,7 +258,30 @@ try {
     (await page.locator("#project-grid h3 img").count()) === 0,
     "no HTML injection",
   );
+  await page
+    .locator("#project-grid .project-icon img")
+    .scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => {
+    const img = document.querySelector("#project-grid .project-icon img");
+    return img?.complete && img.naturalWidth > 0;
+  });
+  verify(
+    (await page.locator("#project-grid .project-icon img").count()) === 1,
+    "project logo replaces the text icon",
+  );
+  verify(
+    (await page.locator("#project-grid .logo-preview img").count()) === 1,
+    "logo preview fills cards without screenshots",
+  );
+  verify(
+    (await page.locator("#project-grid .preview-label").count()) === 0,
+    "real logo is not labeled a concept preview",
+  );
   await page.locator("#project-grid button").click();
+  verify(
+    (await page.locator(".detail-heading .project-icon img").count()) === 1,
+    "project logo appears in detail heading",
+  );
   verify(
     (await page.locator(".download-list a").count()) === 1,
     "valid released download",
@@ -326,6 +350,35 @@ try {
     "HTTP load failure recovery control",
   );
   status = 200;
+  await page.route("**/broken-logo.svg", (route) =>
+    route.fulfill({ status: 404, body: "Not found" }),
+  );
+  responseBody = JSON.stringify({
+    schemaVersion: 1,
+    projects: [
+      {
+        ...fixture,
+        name: "Broken-logo fixture",
+        logo: "assets/images/broken-logo.svg",
+      },
+    ],
+  });
+  await page.reload();
+  await page.waitForSelector("#project-grid .project-card");
+  await page.locator("#project-grid .project-card").scrollIntoViewIfNeeded();
+  await page.waitForFunction(
+    () => document.querySelector("#project-grid .project-icon img") === null,
+  );
+  verify(
+    (await page.locator("#project-grid h3").textContent()) ===
+      "Broken-logo fixture",
+    "failed logo preserves usable project card",
+  );
+  verify(
+    (await page.locator("#project-grid .project-icon").textContent()) ===
+      (fixture.icon || "</>"),
+    "failed logo falls back to text icon",
+  );
   responseBody = JSON.stringify(catalog);
   const originalApp = await readFile(
     new URL("../app.js", import.meta.url),

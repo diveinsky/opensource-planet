@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Video Scene Player logo">
+  <title>Video Scene Player</title>
+  <!-- tile -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#141821"/>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="none" stroke="#2a3244" stroke-width="2"/>
+  <!-- three scene cards rising like steps -->
+  <g>
+    <rect x="16" y="80" width="34" height="26" rx="6" fill="#2f6bd8"/>
+    <rect x="47" y="66" width="34" height="40" rx="6" fill="#22b3a3"/>
+    <rect x="78" y="52" width="34" height="54" rx="6" fill="#5fd3f3"/>
+    <!-- film sprocket holes -->
+    <g fill="#141821" opacity=".55">
+      <rect x="21" y="84" width="5" height="4" rx="1"/><rect x="30.5" y="84" width="5" height="4" rx="1"/><rect x="40" y="84" width="5" height="4" rx="1"/>
+      <rect x="52" y="70" width="5" height="4" rx="1"/><rect x="61.5" y="70" width="5" height="4" rx="1"/><rect x="71" y="70" width="5" height="4" rx="1"/>
+      <rect x="83" y="56" width="5" height="4" rx="1"/><rect x="92.5" y="56" width="5" height="4" rx="1"/><rect x="102" y="56" width="5" height="4" rx="1"/>
+    </g>
+  </g>
+  <!-- hop trail -->
+  <path d="M30 76 C 34 46, 52 34, 64 34" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/>
+  <!-- the hopping play button, with a face -->
+  <g transform="rotate(-12 82 34)">
+    <path d="M68 14 Q 66 12 68.5 11 L 100 31 Q 102.5 33 100 35 L 68.5 55 Q 66 56 68 54 Z" fill="#ffd166" stroke="#ffd166" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="78" cy="29" r="3.2" fill="#141821"/>
+    <path d="M84.5 28.5 q 3 -3 6 0" fill="none" stroke="#141821" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M77 37 q 6 6 13 0" fill="none" stroke="#141821" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+  <!-- little sparkle -->
+  <path d="M108 18 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z" fill="#ffd166"/>
+</svg>

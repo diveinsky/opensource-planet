@@ -164,6 +164,8 @@
       errors.push("releasedAt: required for released projects");
     if (Array.isArray(p.screenshots) && p.screenshots.some((s) => !imageURL(s)))
       errors.push("screenshots: use assets/images paths or HTTPS URLs");
+    if (p.logo !== undefined && p.logo !== "" && !imageURL(p.logo))
+      errors.push("logo: use an assets/images path or HTTPS URL");
     if (p.preview !== undefined && !imageURL(p.preview))
       errors.push("preview: use an assets/images path or HTTPS URL");
     if (p.status !== "released" && p.downloads?.length)

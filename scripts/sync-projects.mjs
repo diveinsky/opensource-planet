@@ -190,6 +190,7 @@ export function mapProject(repo, release, metadata = {}) {
     demo: safeURL(repo.homepage) ? repo.homepage : "",
     releaseNotes: release?.html_url || "",
     screenshots: metadata.screenshots || [],
+    logo: metadata.logo || "",
     downloads: repo.archived ? [] : downloads,
     updatedAt: (repo.pushed_at || repo.updated_at).slice(0, 10),
   };
@@ -235,6 +236,12 @@ export async function buildCatalog(config, request, log = console.log) {
       );
       if (!metadata || typeof metadata !== "object" || Array.isArray(metadata))
         throw new Error(`Invalid metadata in ${repo.full_name}`);
+      if (
+        metadata.logo !== undefined &&
+        metadata.logo !== "" &&
+        !safeURL(metadata.logo)
+      )
+        throw new Error(`Use an HTTPS logo URL in ${repo.full_name} metadata`);
       if (metadata.screenshots?.some((s) => !safeURL(s)))
         throw new Error(
           `Use HTTPS screenshot URLs in ${repo.full_name} metadata`,

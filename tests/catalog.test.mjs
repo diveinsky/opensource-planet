@@ -194,3 +194,22 @@ test("malformed field types report errors without crashing validation", () => {
     );
   }
 });
+
+test("project logos accept local assets or HTTPS and reject unsafe values", () => {
+  for (const logo of [
+    undefined,
+    "",
+    "assets/images/video-scene-player-logo.svg",
+    "https://test.invalid/logo.png",
+  ])
+    assert.deepEqual(validateProject({ ...draft, logo }), []);
+  for (const logo of [
+    "javascript:alert(1)",
+    "data:image/svg+xml,bad",
+    "assets/images/../../private.svg",
+    42,
+  ])
+    assert.ok(
+      validateProject({ ...draft, logo }).some((e) => e.startsWith("logo:")),
+    );
+});

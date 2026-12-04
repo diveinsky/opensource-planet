@@ -223,17 +223,39 @@ function downloadChoices(p) {
     ? (p.downloads || []).filter((d) => safeURL(d.url))
     : [];
 }
+function projectIcon(p) {
+  const icon = make("span", "project-icon", p.icon || "</>");
+  if (p.logo && imageURL(p.logo)) {
+    const img = make("img");
+    img.width = 43;
+    img.height = 43;
+    img.alt = "";
+    img.loading = "lazy";
+    img.addEventListener(
+      "error",
+      () => {
+        icon.classList.remove("has-logo");
+        icon.replaceChildren(document.createTextNode(p.icon || "</>"));
+      },
+      { once: true },
+    );
+    icon.replaceChildren(img);
+    icon.classList.add("has-logo");
+    img.src = p.logo;
+  }
+  return icon;
+}
 function preview(p) {
-  if (!imageURL(p.preview || p.screenshots?.[0])) return null;
-  const wrap = make("div", "preview"),
+  const src = p.preview || p.screenshots?.[0] || p.logo;
+  if (!imageURL(src)) return null;
+  const isLogo = !p.preview && !p.screenshots?.length;
+  const wrap = make("div", isLogo ? "preview logo-preview" : "preview"),
     img = make("img");
-  img.src = p.preview || p.screenshots[0];
-  img.alt = p.preview
-    ? `${p.name} concept illustration`
-    : `${p.name} screenshot`;
+  img.src = src;
+  img.alt = `${p.name} ${p.preview ? "concept illustration" : isLogo ? "logo" : "screenshot"}`;
   img.loading = "lazy";
-  img.width = 720;
-  img.height = 300;
+  img.width = isLogo ? 112 : 720;
+  img.height = isLogo ? 112 : 300;
   img.addEventListener("error", () => {
     wrap.hidden = true;
   });
@@ -258,7 +280,7 @@ function projectCard(p) {
         : `${p.status} · ${p.status === "draft" ? "Concept project" : "No current release"}`,
     ),
   );
-  head.append(make("span", "project-icon", p.icon || "</>"), titles);
+  head.append(projectIcon(p), titles);
   const tags = make("div", "tags");
   p.tags.slice(0, 4).forEach((t) => tags.append(make("span", "tag", t)));
   if (p.byok) tags.append(make("span", "tag byok", "BYOK"));
@@ -480,8 +502,10 @@ function openProject(p) {
   content.replaceChildren();
   const title = make("h2", "", p.name);
   title.id = "dialog-title";
+  const heading = make("div", "detail-heading");
+  heading.append(projectIcon(p), title);
   content.append(
-    title,
+    heading,
     make(
       "span",
       "project-status",

@@ -432,6 +432,38 @@ h2 {
   font-family: monospace;
   font-size: 1.25rem;
 }
+.project-icon.has-logo {
+  background: transparent;
+  border: 0;
+}
+.project-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.preview.logo-preview {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at center, #5fd3f31a, transparent 75%),
+    var(--panel2);
+}
+.preview.logo-preview img {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+}
+.detail-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 15px;
+}
+.detail-heading h2 {
+  margin-bottom: 0;
+}
 .card-heading h3 {
   font-size: 1.1rem;
   letter-spacing: -0.35px;

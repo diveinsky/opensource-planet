@@ -174,6 +174,7 @@ test("skips unlicensed projects and rechecks eligibility from repository details
 test("optional project metadata customizes appearance but cannot replace release URLs", async () => {
   const metadata = {
     name: "Friendly name",
+    logo: "https://test.invalid/logo.svg",
     category: "Desktop",
     screenshots: ["https://test.invalid/screenshot.png"],
     documentation: "https://test.invalid/docs",
@@ -192,6 +193,7 @@ test("optional project metadata customizes appearance but cannot replace release
     () => {},
   );
   assert.equal(result.projects[0].name, "Friendly name");
+  assert.equal(result.projects[0].logo, metadata.logo);
   assert.equal(result.projects[0].downloads[0].url, asset.browser_download_url);
 });
 test("normalization collisions fail rather than publishing duplicate IDs", async () => {
@@ -327,4 +329,19 @@ test("unchanged catalog avoids duplicate commits and a retry can still request p
     },
   });
   assert.deepEqual(methods, ["GET", "GET"]);
+});
+
+test("sync rejects non-HTTPS or local logo metadata before publication", async () => {
+  for (const logo of ["javascript:alert(1)", "assets/images/logo.svg", 42]) {
+    const metadata = {
+      type: "file",
+      encoding: "base64",
+      size: 40,
+      content: Buffer.from(JSON.stringify({ logo })).toString("base64"),
+    };
+    await assert.rejects(
+      buildCatalog(config, api({ metadata }), () => {}),
+      /HTTPS logo URL/,
+    );
+  }
 });
